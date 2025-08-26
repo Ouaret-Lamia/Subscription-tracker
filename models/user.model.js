@@ -14,7 +14,10 @@ const userSchema = new mongoose.Schema({
     unique: true,
     trim: true,
     lowercase: true,
-    match: [/\S@\S\.\w{2,3}/, "Please enter a valid email address"],
+    match: [
+      /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+      "Please enter a valid email address"
+    ],
   },
   password: {
     type: String,
@@ -24,6 +27,6 @@ const userSchema = new mongoose.Schema({
 }, {timestamps: true});
 
 
-const user = mongoose.model("User", userSchema)
+const User = mongoose.model("User", userSchema)
 
-export default user;
+export default User;
